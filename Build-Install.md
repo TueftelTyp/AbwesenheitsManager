@@ -23,15 +23,15 @@
 |---|---|---|
 | Windows x64 mit grafischer Oberfläche | Ja | Ja |
 | PowerShell 7 | Für die Skripte und das Handbuch | Maschinenweit für die Exchange-Anbindung |
-| .NET SDK 9.0.3xx | Ja, gemäß `global.json` | Im fertigen Paket ist die Laufzeit enthalten |
+| .NET SDK 10.0.x | Ja, gemäß `global.json` | Im fertigen Paket ist die Laufzeit enthalten |
 | [Inno Setup 6](https://jrsoftware.org/isdl.php) | Für die Setup-EXE | Entfällt |
 | ExchangeOnlineManagement ab 3.7.0 | Nur bei Exchange-Betrieb | Für alle Benutzer installieren |
-| Visual Studio | Optional, mit Workload „.NET-Desktopentwicklung“ | Entfällt |
+| Visual Studio 2026 | Optional, mit Workload „.NET-Desktopentwicklung“ | Entfällt |
 
 Für den ersten Build werden die NuGet-Pakete und gegebenenfalls das Windows-Laufzeitpaket heruntergeladen. Für das Erstellen der EXE brauchen Sie keinen Zugriff auf einen Microsoft-365-Mandanten.
 
 **Hinweis zum Versionsstand**  
-Version 2.2 verwendet .NET 9. Laut [Microsofts Supportübersicht](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) endete der Support am 10. November 2026. Für den unveränderten Quellstand finden Sie das passende SDK im [.NET-9-Downloadbereich](https://dotnet.microsoft.com/en-us/download/dotnet/9.0). Für den produktiven Einsatz sollte die Anwendung auf eine unterstützte Laufzeit umgestellt und neu veröffentlicht werden. Ein neueres .NET auf dem Zielrechner aktualisiert die im Setup enthaltene Laufzeit nicht.
+Diese Ausgabe verwendet [.NET 10 LTS](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). [Microsoft unterstützt .NET 10 bis zum 14. November 2028](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). Die selbstständig lauffähigen Programme enthalten die Laufzeit. Für Sicherheitsupdates der eingebetteten Laufzeit die Programme mit aktualisiertem SDK neu veröffentlichen und installieren.
 
 <a id="powershell"></a>
 
@@ -78,7 +78,7 @@ Für die Anwendung benötigen Sie den vollständigen Pfad unter **Programme**. D
 1. Das Quellcode-ZIP in einen neuen Ordner entpacken.
 2. Im Explorer den Ordner öffnen, in dem **AbwesenheitsManager.sln**, **global.json**, **Scripts** und **Setup** nebeneinander liegen. Das ist der Solution-Ordner.
 3. In die Adresszeile des Explorers klicken, `pwsh` eingeben und die Eingabetaste drücken. Alternativ in einer geöffneten PowerShell 7 mit `Set-Location -LiteralPath 'C:\Pfad\zum\AbwesenheitsManager'` in diesen Ordner wechseln.
-4. Folgende Prüfungen ausführen. Die ersten beiden Ergebnisse sollten `True` sein. Die SDK-Version sollte mit `9.0.3` beginnen und zum Band 9.0.3xx gehören.
+4. Folgende Prüfungen ausführen. Die ersten beiden Ergebnisse sollten `True` sein. Die SDK-Version sollte mit `10.0.` beginnen.
 
 ```powershell
 Test-Path .\AbwesenheitsManager.sln
@@ -100,7 +100,7 @@ Die fertige Installationsdatei liegt relativ zum Solution-Ordner unter
 setup-output\AbwesenheitsManager-Setup.exe
 ```
 
-Bei einer abweichenden Inno-Setup-Installation geben Sie den tatsächlichen Pfad zu `ISCC.exe` an. Das folgende Beispiel zeigt den vom Skript erwarteten Standardpfad.
+Das Skript prüft auch die Installation unter `%LOCALAPPDATA%\Programs\Inno Setup 6`. Bei einer abweichenden Inno-Setup-Installation geben Sie den tatsächlichen Pfad zu `ISCC.exe` an. Das folgende Beispiel zeigt den vom Skript erwarteten Standardpfad.
 
 ```powershell
 .\Scripts\Build-Setup.ps1 -Compiler 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
@@ -109,7 +109,7 @@ Bei einer abweichenden Inno-Setup-Installation geben Sie den tatsächlichen Pfad
 Für die Weitergabe genügt die fertige Setup-EXE. PowerShell 7 und das Exchange-Modul werden auf dem Zielrechner separat eingerichtet.
 
 **Hinweis zur integrierten Hilfe**  
-Das Skript liest die `README.md` direkt neben der Solution ein. Für das vollständige Handbuch verwenden Sie die README aus dem v2.2-Quellpaket. Wenn Sie dort die separate GitHub-Kurzfassung einsetzen, wird diese zur F1-Hilfe. Ihr Ordner `img` wird vom aktuellen Setup nicht automatisch mitgeliefert.
+Das Skript liest die `README.md` direkt neben der Solution ein. Für das vollständige Handbuch verwenden Sie die README aus dem jeweiligen Quellpaket. Wenn Sie dort die separate GitHub-Kurzfassung einsetzen, wird diese zur F1-Hilfe. Ihr Ordner `img` wird vom aktuellen Setup nicht automatisch mitgeliefert.
 
 <a id="tests"></a>
 
@@ -125,7 +125,7 @@ dotnet run --project .\AbwesenheitsManager.Tests -c Release --no-build
 .\Scripts\Test-Groups.ps1
 ```
 
-Für den ausgelieferten Stand 2.2 sind 49 C#-Tests, 13 Schreibschutztests und 10 Gruppentests dokumentiert. Die PowerShell-Tests verwenden simulierte Exchange-Antworten. Die Verbindung zum eigenen Mandanten prüfen Sie nach der Installation.
+Den Prüfstand der jeweiligen Ausgabe finden Sie in `VALIDATION.md`. Die PowerShell-Tests verwenden simulierte Exchange-Antworten. Die Verbindung zum eigenen Mandanten prüfen Sie nach der Installation.
 
 Wenn Sie nur die drei Programmordner und die Hilfe erzeugen möchten, genügt dieser Befehl.
 
@@ -195,7 +195,7 @@ Vorher benötigte Einstellungen und Protokolle sichern. Unter **Windows-Einstell
 | Das Skript verlangt PowerShell 7, die Sitzung zeigt 5.1 | Mit dem vollständigen Pfad aus Abschnitt 2 starten. Der Befehl `powershell` öffnet weiterhin Windows PowerShell. |
 | `pwsh` wird nicht gefunden | Terminal neu öffnen und die EXE unter Programme prüfen. Bei einem reinen WindowsApps-Alias die maschinenweite MSI-Installation verwenden. |
 | `Build-Setup.ps1` wird nicht gefunden | In den Ordner mit `AbwesenheitsManager.sln` wechseln. |
-| Keine passende SDK-Version gefunden | Mit `dotnet --list-sdks` prüfen, ob 9.0.3xx installiert ist. Eine reine Laufzeit reicht zum Bauen nicht aus. |
+| Keine passende SDK-Version gefunden | Mit `dotnet --list-sdks` prüfen, ob 10.0.x installiert ist. Eine reine Laufzeit reicht zum Bauen nicht aus. |
 | Inno Setup 6 fehlt | Den vollständigen Pfad zu `ISCC.exe` über `-Compiler` angeben. |
 | Die Skriptausführung wird blockiert | Mit `Get-ExecutionPolicy -List` die geltenden Richtlinien prüfen. Bei einer Signaturpflicht das freigegebene Verfahren der eigenen IT nutzen. |
 | Die EXE startet, aber Exchange oder das Tray funktioniert nicht | Installation unter Programme, tatsächlichen PowerShell-Pfad und Modulinstallation für alle Benutzer prüfen. Keine einzelnen EXE- oder Skriptdateien aus dem Paket austauschen. |
