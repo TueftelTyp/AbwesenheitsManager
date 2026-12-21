@@ -25,7 +25,7 @@ Im Reiter **Vorlagen** lassen sich die Nachrichten unter **Intern** und **Extern
 
 Text markieren, **Fett**, **Kursiv** oder **Unterstrichen** wählen und bei Bedarf Schriftgröße und Farbe anpassen. Mit der Eingabetaste beginnt ein neuer Absatz, mit Umschalt + Eingabe eine neue Zeile. Umlaute lassen sich direkt eingeben. Die **Live-Vorschau** zeigt das Ergebnis beim Bearbeiten. HTML-Kenntnisse sind dafür nicht erforderlich.
 
-<a href="img/editor.png"><img src="img/editor.png" alt="Interne Vorlage mit Formatierungsleiste und Platzhaltern für die Vertretung" width="30%"></a>
+<a href="img/editor.png"><img src="img/editor.png" alt="Interne Vorlage mit Formatierungsleiste und Platzhaltern für die Vertretung" width="50%"></a>
 
 ### Was Mitarbeitende ändern dürfen
 
@@ -54,8 +54,8 @@ Unter **Postfächer** bestimmen Sie, für wen die Vorlagen gelten. Bei einer neu
 
 **Ausschlüsse haben in allen vier Modi Vorrang.** Ein mehrfach ausgewähltes Postfach wird nur einmal berücksichtigt.
 
-<a href="img/groups.png"><img src="img/groups.png" alt="Gruppenauswahl für Buchhaltung und Vertrieb" width="30%"></a>
-<a href="img/picker.png"><img src="img/picker.png" alt="Einzeladressen auswählen und Ausnahmen festlegen" width="30%"></a>
+<a href="img/groups.png"><img src="img/groups.png" alt="Gruppenauswahl für Buchhaltung und Vertrieb" width="50%"></a>
+<a href="img/picker.png"><img src="img/picker.png" alt="Einzeladressen auswählen und Ausnahmen festlegen" width="50%"></a>
 
 *Die Abbildungen zeigen Beispieldaten. Ein Klick öffnet das jeweilige Bild in voller Größe.*
 
